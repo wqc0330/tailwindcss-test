@@ -8,8 +8,11 @@ export default function Index () {
   })
 
   return (
-    <View className='index'>
-      <Text>Hello world!</Text>
+    <View className='index bg-blue-500 p-4'>
+      <Text className='text-red-500 text-[50px] font-bold'>Hello TailwindCSS!</Text>
+      <View className='mt-4 flex items-center justify-center'>
+        <Text className='text-white text-2xl'>Welcome to WeApp</Text>
+      </View>
     </View>
   )
 }

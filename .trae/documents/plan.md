@@ -1,90 +1,44 @@
-# Taro 项目配置 TailwindCSS 计划
+# TailwindCSS Demo 页面测试计划
 
-## 项目概述
-- **项目类型**: Taro 4.1.9 + React + Vite + TypeScript
-- **目标平台**: 微信小程序 (weapp)
-- **当前 CSS 方案**: Sass
+## 任务目标
+创建一个 Demo 页面，全面测试 TailwindCSS 在微信小程序中是否正常工作。
 
-## 正确方案
-使用 **weapp-tailwindcss** 插件，它专门为小程序环境设计，支持 Taro、Vue、React 等框架。
+## 页面功能需求
+1. 展示常用 TailwindCSS 类名效果
+2. 测试布局类 (flex, grid)
+3. 测试间距类 (margin, padding)
+4. 测试颜色类 (text, background)
+5. 测试字体类 (size, weight)
+6. 测试 rem → rpx 转换是否正确
+7. 测试响应式类（小程序端会忽略）
+8. 测试任意值语法 (如 `text-[50px]`)
 
-## 配置步骤
+## 实现步骤
 
-### 1. 安装 TailwindCSS 依赖
-```bash
-npm install -D tailwindcss postcss autoprefixer
-npx tailwindcss init
-```
+### 1. 创建 Demo 页面文件
+- 创建 `src/pages/demo/index.tsx` - 页面组件
+- 创建 `src/pages/demo/index.config.ts` - 页面配置
+- 创建 `src/pages/demo/index.scss` - 页面样式（可选）
 
-### 2. 安装 weapp-tailwindcss 插件
-```bash
-npm install -D weapp-tailwindcss
-```
+### 2. 在 app.config.ts 中注册页面
+在 `src/app.config.ts` 的 `pages` 数组中添加新页面路径
 
-### 3. 更新 package.json scripts
-添加 postinstall 脚本：
-```json
-"scripts": {
-  "postinstall": "weapp-tw patch"
-}
-```
+### 3. 实现 Demo 页面 UI
+在 `index.tsx` 中编写测试用例，包括：
+- 标题区域
+- 颜色测试区块
+- 布局测试区块
+- 字体测试区块
+- 间距测试区块
+- 自定义任意值测试
 
-### 4. 配置 PostCSS
-创建 `postcss.config.js`：
-```js
-module.exports = {
-  plugins: {
-    tailwindcss: {},
-    autoprefixer: {},
-  },
-}
-```
+### 4. 运行验证
+- 执行 `npm run dev:weapp` 启动开发服务器
+- 在微信开发者工具中打开项目
+- 确认 TailwindCSS 类名正确渲染
+- 验证 rem → rpx 转换正确
 
-### 5. 配置 TailwindCSS
-更新 `tailwind.config.js`：
-- `content` 数组指定要扫描的模板文件
-- 禁用 `preflight`（小程序不需要）
-
-### 6. 配置 Taro 插件
-在 `config/index.ts` 中导入并注册 `UnifiedWebpackPluginV5`：
-```ts
-import { UnifiedWebpackPluginV5 } from 'weapp-tailwindcss/webpack'
-
-mini: {
-  webpackChain(chain) {
-    chain.merge({
-      plugin: {
-        install: {
-          plugin: UnifiedWebpackPluginV5,
-          args: [{
-            appType: 'taro',
-            rem2rpx: true
-          }]
-        }
-      }
-    })
-  }
-}
-```
-
-### 7. 引入 TailwindCSS 样式
-更新 `src/app.scss`：
-```scss
-@use 'tailwindcss/base' as *;
-@use 'tailwindcss/components' as *;
-@use 'tailwindcss/utilities' as *;
-```
-
-### 8. 验证配置
-- 运行 `npm run dev:weapp` 测试
-- 确认 TailwindCSS 类名正常工作
-
-## 关键依赖
-- `tailwindcss` - TailwindCSS 核心
-- `weapp-tailwindcss` - 小程序适配插件
-- `postcss` / `autoprefixer` - CSS 处理器
-
-## 注意事项
-- 项目使用 Vite 编译器 (compiler: 'vite')，需使用 webpack5 版本的插件
-- `rem2rpx: true` 会将 rem 单位转换为 rpx（1rem = 32rpx）
-- 必须添加 `postinstall: "weapp-tw patch"` 脚本
+## 预期输出文件
+- `src/pages/demo/index.tsx`
+- `src/pages/demo/index.config.ts`
+- 修改: `src/app.config.ts`
